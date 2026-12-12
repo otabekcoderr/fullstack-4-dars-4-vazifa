@@ -2,16 +2,11 @@ import users from "./data/Users.js";
 import { useState } from "react";
 
 function App() {
-  let [del, setDelete] = useState(0);
-  let [userAll, setUser] = useState(0);
-  setUser(...users);
-  setUser(users);
-  function deleteUser(id) {
-    setDelete(id);
-    let index = users.findIndex((user) => user.id === del);
-    if (index !== -1) {
-      setUser(users.filter((item) => item.id !== index));
-    }
+  let [del, setDelete] = useState(false);
+  const index = users.findIndex((user) => user.id === del);
+  let UsersNew = [...users];
+  if (index !== -1) {
+    UsersNew = users.splice(index, 1);
   }
   return (
     <>
@@ -33,7 +28,7 @@ function App() {
                 </tr>
               </thead>
               <tbody>
-                {new_arr.map((user) => (
+                {UsersNew.map((user) => (
                   <tr key={user.id}>
                     <td>{user.id}</td>
                     <td>
@@ -61,7 +56,7 @@ function App() {
                     </td>
                     <td>
                       <button
-                        onClick={() => deleteUser(user.id)}
+                        onClick={() => setDelete(user.id)}
                         type="button"
                         className="btn btn-delete"
                       >
