@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+}
+
+.users-container {
+  max-width: 1200px;
+  margin: 32px auto;
+  padding: 0 16px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1f2937;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.form-card,
+.table-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+}
+
+.section-title {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Forma */
+.user-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  background-color: #f9fafb;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2563eb;
+  background-color: #ffffff;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.btn {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-add {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-add:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-delete {
+  padding: 6px 12px;
+  font-size: 13px;
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.btn-delete:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.btn-edit {
+  padding: 6px 12px;
+  font-size: 13px;
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.btn-edit:hover {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+/* Table ichida gorizontal va vertikal scroll */
+.table-responsive {
+  width: 100%;
+  max-height: 647px; /* Keragicha o'zgartirishingiz mumkin */
+  overflow: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.users-table {
+  width: 100%;
+  min-width: 820px; /* Tor ekranda gorizontal scroll chiqishi uchun */
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.users-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #f3f4f6;
+  border-bottom: 2px solid #e5e7eb;
+  padding: 12px 14px;
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.users-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.users-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e5e7eb;
+  display: block;
+}
+
+.user-fullname {
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.badge-admin {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.badge-moderator {
+  background-color: #e0e7ff;
+  color: #4338ca;
+}
+
+.badge-user {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+@media (max-width: 768px) {
+  .user-form {
+    grid-template-columns: 1fr;
+  }
+}
